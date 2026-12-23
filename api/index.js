@@ -1,0 +1,35 @@
+import * as webpush from 'web-push';
+import { connect } from '../lib/db.js';
+import { makeApp } from '../lib/app.js';
+export const config = { maxDuration: 30 };
+let app;
+const cookie = (req, n) => (req.headers.cookie || '').split(/;\s*/).map(c => c.split('=')).find(c => c[0] === n)?.slice(1).join('=');
+export default async function handler(req, res, injected) {
+  const send = (code, o) => { res.statusCode = code; res.setHeader('content-type', 'application/json'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(o)); };
+  try {
+    const a = injected || (app ||= makeApp({ q: connect(), push: webpush }));
+    const u = new URL(req.url, 'http://x'), what = u.searchParams.get('do') || 'state', host = req.headers.host;
+    if (what === 'tick') { if (!a.same(u.searchParams.get('s') || '', await a.tickKey())) return send(403, { error: 'no' }); await a.tick(); return send(200, { ok: 1 }); }
+    const token = req.headers['x-k'] || u.searchParams.get('k') || decodeURIComponent(cookie(req, 'rfl') || '');
+    const me = await a.auth(token);
+    if (what === 'manifest') {
+      res.setHeader('content-type', 'application/manifest+json'); res.setHeader('cache-control', 'private, no-store');
+      return res.end(JSON.stringify({ name: 'Real Final League', short_name: 'Real Final', start_url: me ? '/?k=' + encodeURIComponent(await a.tokenFor(me.id, me.ver)) : '/', scope: '/', display: 'standalone', background_color: '#d9dee2', theme_color: '#d9dee2', icons: [192, 512].map(s => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })) }));
+    }
+    if (!me) return send(401, { error: process.env.SETUP_CODE || injected ? 'link' : 'setup' });
+    if (token !== decodeURIComponent(cookie(req, 'rfl') || '')) res.setHeader('set-cookie', `rfl=${encodeURIComponent(await a.tokenFor(me.id, me.ver))}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${/^(localhost|127)/.test(host) ? '' : '; Secure'}`);
+    if (req.method === 'POST') {
+      if (!/application\/json/.test(req.headers['content-type'] || '')) return send(415, { error: 'json' });
+      let b = req.body; if (b === undefined) { b = ''; for await (const c of req) { b += c; if (b.length > 2e4) return send(413, { error: 'Too long' }); } }
+      if (typeof b === 'string') b = b ? JSON.parse(b) : {};
+      const extra = await a.act(me, what, b || {});
+      if (extra) return send(200, extra);
+    } else if (what !== 'state') return send(405, { error: 'method' });
+    await a.tick(); await a.seen(me);
+    if (!injected && process.env.VERCEL_PROJECT_PRODUCTION_URL && process.env.VERCEL_ENV === 'production') await a.installClock(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+    send(200, await a.state(me));
+  } catch (e) {
+    if (e.code >= 400 && e.code < 500) return send(e.code, { error: e.message });
+    console.error(e); send(500, { error: e.setup || 'Something broke. Try again in a minute.' });
+  }
+}
