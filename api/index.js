@@ -2,14 +2,15 @@ import * as webpush from 'web-push';
 import { connect } from '../lib/db.js';
 import { makeApp } from '../lib/app.js';
 export const config = { maxDuration: 30 };
-let app;
+let app, lastTick = 0;
 const cookie = (req, n) => (req.headers.cookie || '').split(/;\s*/).map(c => c.split('=')).find(c => c[0] === n)?.slice(1).join('=');
 export default async function handler(req, res, injected) {
   const send = (code, o) => { res.statusCode = code; res.setHeader('content-type', 'application/json'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(o)); };
   try {
     const a = injected || (app ||= makeApp({ q: connect(), push: webpush }));
     const u = new URL(req.url, 'http://x'), what = u.searchParams.get('do') || 'state', host = req.headers.host;
-    if (what === 'tick') { if (!a.same(u.searchParams.get('s') || '', await a.tickKey())) return send(403, { error: 'no' }); await a.tick(); return send(200, { ok: 1 }); }
+    // Safe to leave open: it only does work that is already due, at most every 15 seconds
+    if (what === 'tick') { if (Date.now() - lastTick > 15e3) { lastTick = Date.now(); await a.ensure(); await a.tick(); } return send(200, { ok: 1 }); }
     const token = req.headers['x-k'] || u.searchParams.get('k') || decodeURIComponent(cookie(req, 'rfl') || '');
     let me = await a.auth(token); if (!me && cookie(req, 'rfl')) me = await a.auth(decodeURIComponent(cookie(req, 'rfl')));
     if (what === 'manifest') {
@@ -26,7 +27,7 @@ export default async function handler(req, res, injected) {
       if (extra) { const m = extra.links?.find(l => l.id === me.id); if (what === 'newlink' && m) res.setHeader('set-cookie', `rfl=${encodeURIComponent(m.k)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${/^(localhost|127)/.test(host) ? '' : '; Secure'}`); return send(200, extra); }
     } else if (what !== 'state') return send(405, { error: 'method' });
     await a.tick().catch(e => { if (e.setup) throw e; console.error('tick', e); }); await a.seen(me);
-    if (!injected && process.env.VERCEL_PROJECT_PRODUCTION_URL && process.env.VERCEL_ENV === 'production') await a.installClock(process.env.VERCEL_PROJECT_PRODUCTION_URL);
+    if (!injected && process.env.VERCEL_PROJECT_PRODUCTION_URL && process.env.VERCEL_ENV === 'production' && /supabase/.test(process.env.POSTGRES_URL || '')) await a.installClock(process.env.VERCEL_PROJECT_PRODUCTION_URL);
     send(200, await a.state(me));
   } catch (e) {
     if (e.code >= 400 && e.code < 500) return send(e.code, { error: e.message });

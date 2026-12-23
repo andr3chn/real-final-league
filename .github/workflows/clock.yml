@@ -1,0 +1,19 @@
+# Wakes the app hourly for alerts and deadlines, and every 30 seconds through wheel night (Mondays, 7-9 PM Pacific).
+name: clock
+on:
+  schedule:
+    - cron: '17 * * * *'
+    - cron: '50 2 * * 2'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - env:
+          NIGHT: ${{ github.event.schedule == '50 2 * * 2' }}
+        run: |
+          ping() { curl -fsS -m 40 'https://real-final-league.vercel.app/api?do=tick' || true; echo; }
+          ping
+          if [ "$NIGHT" = true ]; then end=$(date -u -d '04:40' +%s); while [ "$(date +%s)" -lt "$end" ]; do sleep 30; ping; done; fi

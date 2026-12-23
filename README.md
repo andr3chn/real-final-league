@@ -8,7 +8,7 @@ League app: live ESPN scores, odds, forfeits, votes and wheel night.
 
 ## Setup
 1. Import this repo in Vercel.
-2. Storage tab: create a Supabase database and connect it to the project (sets `POSTGRES_URL`).
+2. Storage tab: create a Neon (or Supabase) database and connect it to the project.
 3. Settings, Environment Variables: add `SETUP_CODE`, a password you make up (12+ characters).
 4. Redeploy, then open `https://YOUR-APP/?k=YOUR_SETUP_CODE` once. That signs in as Andre.
 5. Home, Invite links: send each person theirs.
