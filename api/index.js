@@ -11,7 +11,7 @@ export default async function handler(req, res, injected) {
     const u = new URL(req.url, 'http://x'), what = u.searchParams.get('do') || 'state', host = req.headers.host;
     if (what === 'tick') { if (!a.same(u.searchParams.get('s') || '', await a.tickKey())) return send(403, { error: 'no' }); await a.tick(); return send(200, { ok: 1 }); }
     const token = req.headers['x-k'] || u.searchParams.get('k') || decodeURIComponent(cookie(req, 'rfl') || '');
-    const me = await a.auth(token);
+    let me = await a.auth(token); if (!me && cookie(req, 'rfl')) me = await a.auth(decodeURIComponent(cookie(req, 'rfl')));
     if (what === 'manifest') {
       res.setHeader('content-type', 'application/manifest+json'); res.setHeader('cache-control', 'private, no-store');
       return res.end(JSON.stringify({ name: 'Real Final League', short_name: 'Real Final', start_url: me ? '/?k=' + encodeURIComponent(await a.tokenFor(me.id, me.ver)) : '/', scope: '/', display: 'standalone', background_color: '#d9dee2', theme_color: '#d9dee2', icons: [192, 512].map(s => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })) }));
@@ -23,9 +23,9 @@ export default async function handler(req, res, injected) {
       let b = req.body; if (b === undefined) { b = ''; for await (const c of req) { b += c; if (b.length > 2e4) return send(413, { error: 'Too long' }); } }
       if (typeof b === 'string') b = b ? JSON.parse(b) : {};
       const extra = await a.act(me, what, b || {});
-      if (extra) return send(200, extra);
+      if (extra) { const m = extra.links?.find(l => l.id === me.id); if (what === 'newlink' && m) res.setHeader('set-cookie', `rfl=${encodeURIComponent(m.k)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${/^(localhost|127)/.test(host) ? '' : '; Secure'}`); return send(200, extra); }
     } else if (what !== 'state') return send(405, { error: 'method' });
-    await a.tick(); await a.seen(me);
+    await a.tick().catch(e => { if (e.setup) throw e; console.error('tick', e); }); await a.seen(me);
     if (!injected && process.env.VERCEL_PROJECT_PRODUCTION_URL && process.env.VERCEL_ENV === 'production') await a.installClock(process.env.VERCEL_PROJECT_PRODUCTION_URL);
     send(200, await a.state(me));
   } catch (e) {
