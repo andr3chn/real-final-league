@@ -1,10 +1,10 @@
 import fs from 'fs';import assert from 'assert';import{PGlite}from'@electric-sql/pglite';import{makeApp}from'../lib/app.js';import{wheelTime,NAMES}from'../lib/league.js';
 const D=JSON.parse(fs.readFileSync(new URL('./real.json',import.meta.url)));
-export async function harness(t0=Date.UTC(2026,11,23,13),n=300){
+export async function harness(t0=Date.UTC(2026,11,23,13),n=300,more={}){
  const pg=new PGlite();const q=async(t,p)=>(await pg.query(t,p)).rows;q.tx=f=>pg.transaction(x=>f(async(t,p)=>(await x.query(t,p)).rows));const c={t:t0,down:false,sent:[]};const raw=structuredClone(D);
  const espn={fetchLeague:async()=>{if(c.down)throw Object.assign(new Error('ESPN 401'),{status:401});return structuredClone(raw.L)},fetchPro:async()=>raw.P,fetchInjuries:async()=>raw.I};
  const push={generateVAPIDKeys:()=>({publicKey:'p',privateKey:'s'}),sendNotification:async(s,b)=>{c.sent.push([s.endpoint,JSON.parse(b)])}};
- const app=makeApp({q,clock:()=>c.t,espn,push,setupCode:'test-setup-code',oddsOpts:{N:n,S:2000}});return{app,c,raw,q}}
+ const app=makeApp({q,clock:()=>c.t,espn,push,setupCode:'test-setup-code',oddsOpts:{N:n,S:2000},...more});return{app,c,raw,q}}
 export function finishWeek(raw,w,scores){for(const m of raw.L.schedule)if(m.matchupPeriodId===w)for(const s of['home','away']){m[s].totalPointsLive=undefined;m[s].totalPoints=scores[m[s].teamId]}raw.L.status.currentMatchupPeriod=w+1;raw.L.scoringPeriodId=7*w+1}
 if(process.argv[1].endsWith('server.js')){
  const{app,c,raw,q}=await harness();const me=await app.auth('test-setup-code');assert.equal(me.name,'Andre');assert.equal(await app.auth('1.x'),null);assert.equal(await app.auth(''),null);

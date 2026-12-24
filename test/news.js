@@ -1,5 +1,5 @@
 import assert from 'assert';import{harness}from'./server.js';import{makeApp}from'../lib/app.js';
-const{app,c,raw,q}=await harness(Date.UTC(2026,11,24,11));const me=await app.auth('test-setup-code');const L=(await app.act(me,'links')).links;const T=await app.auth(L.find(l=>l.id==10).k);
+const{app,c,raw,q}=await harness(Date.UTC(2026,11,24,11),300,{updatesLive:true});const me=await app.auth('test-setup-code');const L=(await app.act(me,'links')).links;const T=await app.auth(L.find(l=>l.id==10).k);
 await app.tick();let s=await app.state(me),n0=s.updates.length;assert(n0>10);assert.equal(c.sent.length,0);
 await app.act(T,'subscribe',{sub:{endpoint:'https://web.push.apple.com/a',keys:{p256dh:'x',auth:'y'}}});c.sent.length=0;
 const team=i=>raw.L.teams.find(t=>t.id===i).roster.entries,name=n=>e=>e.playerPoolEntry.player.fullName===n,move=(n,a,b)=>{const A=team(a),i=A.findIndex(name(n));assert(i>=0,n);const[e]=A.splice(i,1);if(b)team(b).push(e);return e};
@@ -18,4 +18,5 @@ const keep=raw.L.teams[3].roster.entries;raw.L.teams[3].roster.entries=[];assert
 c.sent.length=0;await assert.rejects(app.act(T,'say',{text:'hi all'}),/Only Andre/);await app.act(me,'say',{text:'Beer mile <b>Saturday</b>'});u=(await app.state(T)).updates;assert.equal(u[0].k,'say');assert.equal(c.sent.length,1);await assert.rejects(app.act(T,'unsay',{id:u[0].id}));await app.act(me,'unsay',{id:u[0].id});assert.notEqual((await app.state(me)).updates[0].k,'say');
 // the live database already exists: the new table is added and nothing else is touched
 await q('drop table rfl_updates');await q("delete from rfl_kv where key='book'");const before=await q('select * from rfl_owed order by id');const two=makeApp({q,clock:()=>c.t,espn:{fetchLeague:async()=>structuredClone(raw.L),fetchPro:async()=>raw.P,fetchInjuries:async()=>raw.I},setupCode:'test-setup-code',oddsOpts:{N:200,S:500}});await Promise.all([two.tick(),two.tick()]);assert((await two.state(me)).updates.length>10);assert.deepEqual(await q('select * from rfl_owed order by id'),before);
-console.log('news ok');process.exit(0);
+// while hidden: only Andre gets it, and nobody is alerted
+assert.equal((await two.state(T)).updates,null);assert((await two.state(me)).updates.length);console.log('news ok');process.exit(0);
