@@ -55,7 +55,7 @@ const yn=(q,p)=>`<h2>${q}</h2><div class="odd"><span>Yes</span><span class="x">$
 const rep=rank(O.spin).filter(([i])=>spun[i]).reduce((a,q)=>a+q[1],0),pov=S.slices.filter(s=>/\bpov\b/i.test(s.body)).length/(S.slices.length||1);
 const ups=Object.entries(S.lines).filter(([k])=>k<S.league.week).flatMap(([k,ms])=>ms.map(m=>{const g=G[k]?.[m.h];if(!g||g.s==g.os)return;const p=g.s>g.os?m.p:1-m.p;return p<.42&&[k,g.s>g.os?m.h:m.a,g.s>g.os?m.a:m.h,p]})).filter(Boolean).sort((a,b)=>a[3]-b[3]).slice(0,5);
 return`<div class="sw" role="group" aria-label="Show as"><button data-pct="0" aria-pressed="${!pct}">Odds</button><button data-pct="1" aria-pressed="${!!pct}">Chance</button></div>
-<p class="note">Counts injuries, who gains or loses from them, games left and how often each team makes pickups. Updated ${new Date(O.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}.</p>
+<p class="note">Counts injuries, changing roles, games left, back-to-backs and pickups. Updated ${new Date(O.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}.</p>
 ${O.spin?`<h2>Who spins next?</h2>${list('s',O.spin,4)}`:''}${O.weeks[w]?`<h2>Who wins this week?</h2>${match(w)}`:''}${O.weeks[w+1]?`<h2>Who wins next week?</h2>${match(w+1)}<h2>Who scores the most next week?</h2>${list('h',O.weeks[w+1].high,4)}`:''}
 ${O.champ?`<h2>Who wins it all?</h2>${list('c',O.champ,4)}<h2>Who makes the playoffs?</h2>${list('p',O.playoffs,5)}`:''}
 ${O.spin?yn('Does a repeat offender spin next?',rep):''}${pov>0&&pov<1?yn('Does the wheel land on a POV?',pov):''}
