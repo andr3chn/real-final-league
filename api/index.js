@@ -14,9 +14,11 @@ export default async function handler(req, res, injected) {
       const t0 = Date.now(), timer = /vercel-cron/.test(req.headers['user-agent'] || '');
       const beat = async () => { if (Date.now() - lastTick > 12e3) { lastTick = Date.now(); await a.tick(); } return a.nextEvent(); };
       await a.ensure(); if (timer) await a.put('timer', 1);
-      let next = await beat();
+      let next = await beat(), stayed = false;
       // Woken by Vercel's timer close to a wheel night moment: stay up and see it through
-      while (timer && next && next < t0 + 285e3 && next > Date.now() - 36e5 && Date.now() - t0 < 265e3) { await new Promise(r => setTimeout(r, 15e3)); next = await beat(); }
+      while (timer && next && next < t0 + 285e3 && next > Date.now() - 36e5 && Date.now() - t0 < 265e3) { await new Promise(r => setTimeout(r, 15e3)); next = await beat(); stayed = true; }
+      // The last result of the night still has its alert to send, once the wheel has stopped
+      if (stayed && Date.now() - t0 < 270e3) { await new Promise(r => setTimeout(r, 15e3)); next = await beat(); }
       return send(200, { ok: 1, next, timer: (await a.kv('timer'))?.at || null });
     }
     const token = req.headers['x-k'] || u.searchParams.get('k') || decodeURIComponent(cookie(req, 'rfl') || '');
