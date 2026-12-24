@@ -1,23 +1,30 @@
 import * as webpush from 'web-push';
 import { connect } from '../lib/db.js';
 import { makeApp } from '../lib/app.js';
-export const config = { maxDuration: 30 };
+import { stageOk, stage, control } from '../lib/rehearsal.js';
+export const config = { maxDuration: 300 };
 let app, lastTick = 0;
 const cookie = (req, n) => (req.headers.cookie || '').split(/;\s*/).map(c => c.split('=')).find(c => c[0] === n)?.slice(1).join('=');
 export default async function handler(req, res, injected) {
   const send = (code, o) => { res.statusCode = code; res.setHeader('content-type', 'application/json'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(o)); };
   try {
-    const a = injected || (app ||= makeApp({ q: connect(), push: webpush }));
     const u = new URL(req.url, 'http://x'), what = u.searchParams.get('do') || 'state', host = req.headers.host;
+    if (what === 'stage' && stageOk(u.searchParams.get('key'))) { const c = u.searchParams.get('cmd'); if (c === 'enter' || c === 'leave') res.setHeader('set-cookie', [`stage=${c === 'enter' ? u.searchParams.get('key') : ''}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${c === 'enter' ? 7200 : 0}`, 'rfl=; Path=/; Max-Age=0']); return send(200, c === 'enter' || c === 'leave' ? { ok: c } : await control(c, u.searchParams.get('arg'))); }
+    if (!injected && what !== 'tick' && stageOk(cookie(req, 'stage'))) injected = await stage() || undefined;
+    const a = injected || (app ||= makeApp({ q: connect(), push: webpush }));
     // Safe to leave open: it only does work that is already due, at most every 15 seconds
-    if (what === 'tick') { if (Date.now() - lastTick > 15e3) { lastTick = Date.now(); await a.ensure(); await a.tick(); } return send(200, { ok: 1 }); }
+    if (what === 'tick') { let next = null; const t0 = Date.now(), timer = /vercel-cron/.test(req.headers['user-agent'] || '');
+      if (t0 - lastTick > 15e3) { lastTick = t0; next = await a.tick();
+        // Woken by Vercel's timer close to a wheel night moment: stay up and see it through
+        while (timer && next && next - Date.now() < 285e3 - (Date.now() - t0) && next > Date.now() - 36e5 && Date.now() - t0 < 270e3) { await new Promise(r => setTimeout(r, 15e3)); lastTick = Date.now(); next = await a.tick(); } }
+      return send(200, { ok: 1, next }); }
     const token = req.headers['x-k'] || u.searchParams.get('k') || decodeURIComponent(cookie(req, 'rfl') || '');
     let me = await a.auth(token); if (!me && cookie(req, 'rfl')) me = await a.auth(decodeURIComponent(cookie(req, 'rfl')));
     if (what === 'manifest') {
       res.setHeader('content-type', 'application/manifest+json'); res.setHeader('cache-control', 'private, no-store');
       return res.end(JSON.stringify({ name: 'Real Final League', short_name: 'Real Final', start_url: me ? '/?k=' + encodeURIComponent(await a.tokenFor(me.id, me.ver)) : '/', scope: '/', display: 'standalone', background_color: '#d9dee2', theme_color: '#d9dee2', icons: [192, 512].map(s => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png', purpose: 'any' })) }));
     }
-    if (!me) return send(401, { error: process.env.SETUP_CODE || injected ? 'link' : 'setup' });
+    if (!me) return send(401, { error: process.env.SETUP_CODE || injected ? "link" : "setup" });
     if (token !== decodeURIComponent(cookie(req, 'rfl') || '')) res.setHeader('set-cookie', `rfl=${encodeURIComponent(await a.tokenFor(me.id, me.ver))}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${/^(localhost|127)/.test(host) ? '' : '; Secure'}`);
     if (req.method === 'POST') {
       if (!/application\/json/.test(req.headers['content-type'] || '')) return send(415, { error: 'json' });

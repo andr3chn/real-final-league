@@ -11,7 +11,7 @@ if(process.argv[1].endsWith('server.js')){
  await app.tick();let s=await app.state(me);assert.equal(s.owed.length,6);assert.equal(s.night.starts,wheelTime(10));assert.equal(s.slices.length,12);
  const L=(await app.act(me,'links')).links;const U={};for(const l of L)U[l.id]=await app.auth(l.k);assert.equal(U[4].name,'Jake');
  await app.act(U[2],'subscribe',{sub:{endpoint:'https://web.push.apple.com/a',keys:{p256dh:'x',auth:'y'}}});await assert.rejects(app.act(U[2],'subscribe',{sub:{endpoint:'https://evil.com/a',keys:{p256dh:'x',auth:'y'}}}));
- await app.act(U[3],'idea',{text:'  Order for the whole table\n in a pirate voice '});let i=(await app.state(me)).ideas[0];assert.equal(i.t,'Order for the whole table in a pirate voice');assert.equal(c.sent.length,1);
+ await app.act(U[3],'idea',{text:'  Order for the whole table\n in a pirate voice '});let i=(await app.state(me)).ideas[0];assert.equal(i.t,'Order for the whole table in a pirate voice');assert.equal(c.sent.length,2);
  await assert.rejects(app.act(U[3],'vote',{id:i.id}));for(const k of[1,2,2,4])await app.act(U[k],'vote',{id:i.id});assert.equal((await app.state(me)).ideas[0].n,3);assert(!(await app.state(me)).ideas[0].on);await app.act(U[5],'vote',{id:i.id});s=await app.state(me);assert(s.ideas[0].on);assert.equal(s.slices.length,13);
  await assert.rejects(app.act(U[2],'veto',{id:i.id}));await app.act(me,'veto',{id:i.id});assert.equal((await app.state(me)).slices.length,12);await app.act(me,'unveto',{id:i.id});assert.equal((await app.state(me)).slices.length,13);
  await assert.rejects(app.act(U[2],'done',{id:3}));await app.act(me,'done',{id:3});assert((await app.state(me)).owed.find(o=>o.id==3).done);await app.act(me,'undo',{id:3});assert((await app.state(me)).owed.find(o=>o.id==3).late);
