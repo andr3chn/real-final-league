@@ -1,7 +1,6 @@
 import * as webpush from 'web-push';
 import { connect } from '../lib/db.js';
 import { makeApp } from '../lib/app.js';
-import { stageOk, stage, control } from '../lib/rehearsal.js';
 export const config = { maxDuration: 300 };
 let app, lastTick = 0;
 const cookie = (req, n) => (req.headers.cookie || '').split(/;\s*/).map(c => c.split('=')).find(c => c[0] === n)?.slice(1).join('=');
@@ -9,8 +8,6 @@ export default async function handler(req, res, injected) {
   const send = (code, o) => { res.statusCode = code; res.setHeader('content-type', 'application/json'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(o)); };
   try {
     const u = new URL(req.url, 'http://x'), what = u.searchParams.get('do') || 'state', host = req.headers.host;
-    if (what === 'stage' && stageOk(u.searchParams.get('key'))) { const c = u.searchParams.get('cmd'); if (c === 'enter' || c === 'leave') res.setHeader('set-cookie', [`stage=${c === 'enter' ? u.searchParams.get('key') : ''}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${c === 'enter' ? 7200 : 0}`, 'rfl=; Path=/; Max-Age=0']); return send(200, c === 'enter' || c === 'leave' ? { ok: c } : await control(c, u.searchParams.get('arg'))); }
-    if (!injected && what !== 'tick' && stageOk(cookie(req, 'stage'))) injected = await stage() || undefined;
     const a = injected || (app ||= makeApp({ q: connect(), push: webpush }));
     // Safe to leave open: it only does work that is already due, at most every 15 seconds
     if (what === 'tick') {
