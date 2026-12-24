@@ -94,7 +94,7 @@ $('body').addEventListener('touchend',e=>{if(pull!==null&&e.changedTouches[0].cl
 let NS=12,ST=Math.PI*2/NS;const T=window.THREE;let R3=null,mat,rig,sc,cam,wheel,flap,lamp,amb,wall,rot=0,tilt=0,zoom=0,dark=0,flapA=0,anim=null;
 const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 function labels(px,bg){const c=document.createElement('canvas');c.width=c.height=px;const g=c.getContext('2d'),m=px/2;g.translate(m,m);
-list.forEach((s,i)=>{g.save();g.rotate(i*ST);if(bg){g.beginPath();g.moveTo(0,0);g.arc(0,0,m*.98,-Math.PI/2-ST/2,-Math.PI/2+ST/2);g.closePath();g.fillStyle=i%2?'#c2541f':'#dd7135';g.fill();g.strokeStyle='#16110d';g.lineWidth=px*.007;g.stroke()}
+list.forEach((s,i)=>{g.save();g.rotate(i*ST);if(bg){g.beginPath();g.moveTo(0,0);g.arc(0,0,m*.98,-Math.PI/2-ST/2,-Math.PI/2+ST/2);g.closePath();g.fillStyle=list.length%2&&i==list.length-1&&i?'#cf6229':i%2?'#c2541f':'#dd7135';g.fill();g.strokeStyle='#16110d';g.lineWidth=px*.007;g.stroke()}
 const L=s.label.split('|');g.fillStyle='#130e0a';g.textAlign='center';g.textBaseline='alphabetic';let r=.90;L.forEach(t=>{let z=.082;for(;;){g.font=`800 ${px/2*z*1.32}px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif`;const room=2*Math.tan(ST/2)*(r-z*1.05)*m*.86;if(g.measureText(t).width<=room||z<.04)break;z-=.003}r-=z*.98;g.fillText(t,0,-r*m);r-=z*.16});g.restore()});return c}
 function pebble(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#777';g.fillRect(0,0,512,512);const n=30,d=512/n;for(let i=0;i<n;i++)for(let j=0;j<n*1.155;j++){const x=(i+(j%2)/2)*d+(Math.random()-.5)*2.4,y=j*d*.866+(Math.random()-.5)*2.4,r=d*(.36+Math.random()*.07);for(const ox of[0,512,-512]){const q=g.createRadialGradient(x+ox,y,0,x+ox,y,r);q.addColorStop(0,'#fff');q.addColorStop(.6,'#ddd');q.addColorStop(1,'rgba(119,119,119,0)');g.fillStyle=q;g.beginPath();g.arc(x+ox,y,r,0,7);g.fill()}}return c}
 function build(){R3=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});R3.setPixelRatio(Math.min(devicePixelRatio||1,2));R3.shadowMap.enabled=true;R3.shadowMap.type=T.PCFSoftShadowMap;R3.toneMapping=T.ACESFilmicToneMapping;R3.toneMappingExposure=1.12;
@@ -122,7 +122,7 @@ let flat=null;function buildFlat(){R3=null;list??=[{label:'',body:''}];$('gl').h
 function place(){const p=ease(prog()),r0=W*.565,t0=Math.min(150,H*.2),b0=H-230,r1=Math.min(W*.445,(b0-t0)/2.3),z=ease(zoom);let r=lerp(r0,r1,p),cx=W/2,cy=lerp(96+r0*1.16,t0+(b0-t0-2.2*r1)/2+1.2*r1,p);const zr=Math.min(W*.92,H*.46),tp=$('top').offsetHeight;r=lerp(r,zr,z);cy=lerp(cy,Math.max(tp,H*.18)+16+zr*1.2,z);return{r,cx,cy,p}}
 function render(){const{r,cx,cy,p}=place();if(R3){const u=2*12*Math.tan(12*Math.PI/180)/H,g=wheel.rig;g.scale.setScalar(r*u);g.position.set((cx-W/2)*u,(H/2-cy)*u,0);g.rotation.x=lerp(-.36,-.05,p)*(1-zoom);g.rotation.y=lerp(-.10,.0,p);wheel.rotation.z=rot;flap.rotation.z=flapA;lamp.target.position.copy(g.position);
 amb.intensity=lerp(.5,.06,dark);sc.environment&&wheel.traverse(m=>{if(m.material&&m.material.envMapIntensity!==undefined){const u=m.material.userData;u.e0??=m.material.envMapIntensity;m.material.envMapIntensity=u.e0*lerp(1,.45,dark)}});lamp.intensity=lerp(230,330,dark);lamp.angle=lerp(.42,.25,dark);wall.material.opacity=lerp(.26,.5,dark);wall.position.z=-.3*r*u;R3.render(sc,cam)}
-else if(flat){flat.style.width=flat.style.height=r*2+'px';flat.style.left=cx-r+'px';flat.style.top=cy-r+'px';flat.style.transform=`rotate(${-rot}rad)`}}
+else if(flat){if(!flat.pin){flat.pin=document.getElementById('pin')||document.createElement('div');flat.pin.id='pin';flat.after(flat.pin)}flat.pin.style.cssText=`position:absolute;left:${cx-13}px;top:${cy-r-20}px;border:13px solid transparent;border-top:38px solid #f4f4f2;border-bottom:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))`;flat.style.width=flat.style.height=r*2+'px';flat.style.left=cx-r+'px';flat.style.top=cy-r+'px';flat.style.transform=`rotate(${-rot}rad)`}}
 /* ---------- frame loop: runs only while something moves ---------- */
 let on=0,last=0;function wake(){if(!on){on=1;last=performance.now();requestAnimationFrame(tick)}}
 function tick(now){const dt=Math.min(.05,(now-last)/1e3);last=now;let busy=false;
@@ -140,7 +140,7 @@ function setSlices(l){if(!l?.length||same(list,l))return;list=l;fill();wake()}
 /* ---------- wheel night, in step with the server ---------- */
 let show=null,sig='',gone=JSON.parse((()=>{try{return localStorage.getItem('gone')||'[]'}catch{return'[]'}})()),pulled='';
 const dismiss=id=>{gone=[...gone,id].slice(-20);try{localStorage.setItem('gone',JSON.stringify(gone))}catch{}};
-const left=t=>{const s=Math.max(0,t-now())/1e3,d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return d?`${d}d ${h}h ${m}m`:h?`${h}h ${m}m ${Math.floor(s%60)}s`:`${m}m ${String(Math.floor(s%60)).padStart(2,'0')}s`};
+const left=t=>{const s=Math.max(0,t-now())/1e3,d=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return d?`${d}d ${h}h ${m}m`:h?`${h}h ${m}m ${Math.floor(s%60)}s`:m?`${m}m ${String(Math.floor(s%60)).padStart(2,'0')}s`:`${Math.floor(s)}s`};
 const nightText=t=>laDay(t,{weekday:'long'})+' '+laDay(t,{hour:'numeric'})+' PT';
 function scene(){ // what the wheel should be doing right now
 if(show)return show;const t=now(),l=S.spins[0],n=S.night;

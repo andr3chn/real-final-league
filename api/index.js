@@ -14,10 +14,11 @@ export default async function handler(req, res, injected) {
     const a = injected || (app ||= makeApp({ q: connect(), push: webpush }));
     // Safe to leave open: it only does work that is already due, at most every 15 seconds
     if (what === 'tick') { let next = null; const t0 = Date.now(), timer = /vercel-cron/.test(req.headers['user-agent'] || '');
+      if (timer) { await a.ensure(); await a.put('timer', 1); }
       if (t0 - lastTick > 15e3) { lastTick = t0; next = await a.tick();
         // Woken by Vercel's timer close to a wheel night moment: stay up and see it through
         while (timer && next && next - Date.now() < 285e3 - (Date.now() - t0) && next > Date.now() - 36e5 && Date.now() - t0 < 270e3) { await new Promise(r => setTimeout(r, 15e3)); lastTick = Date.now(); next = await a.tick(); } }
-      return send(200, { ok: 1, next }); }
+      await a.ensure(); return send(200, { ok: 1, next, timer: (await a.kv('timer'))?.at || null }); // timer: last time Vercel's scheduler came by }
     const token = req.headers['x-k'] || u.searchParams.get('k') || decodeURIComponent(cookie(req, 'rfl') || '');
     let me = await a.auth(token); if (!me && cookie(req, 'rfl')) me = await a.auth(decodeURIComponent(cookie(req, 'rfl')));
     if (what === 'manifest') {
