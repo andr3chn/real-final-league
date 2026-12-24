@@ -18,7 +18,7 @@ export default async function handler(req, res, injected) {
       if (t0 - lastTick > 15e3) { lastTick = t0; next = await a.tick();
         // Woken by Vercel's timer close to a wheel night moment: stay up and see it through
         while (timer && next && next - Date.now() < 285e3 - (Date.now() - t0) && next > Date.now() - 36e5 && Date.now() - t0 < 270e3) { await new Promise(r => setTimeout(r, 15e3)); lastTick = Date.now(); next = await a.tick(); } }
-      await a.ensure(); return send(200, { ok: 1, next, timer: (await a.kv('timer'))?.at || null }); // timer: last time Vercel's scheduler came by }
+      await a.ensure(); return send(200, { ok: 1, next, timer: (await a.kv('timer'))?.at || null }); }
     const token = req.headers['x-k'] || u.searchParams.get('k') || decodeURIComponent(cookie(req, 'rfl') || '');
     let me = await a.auth(token); if (!me && cookie(req, 'rfl')) me = await a.auth(decodeURIComponent(cookie(req, 'rfl')));
     if (what === 'manifest') {

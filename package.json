@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "check": "for f in api/*.js lib/*.js public/app.js public/sw.js; do node --check $f || exit 1; done"
   },
   "keywords": [],
   "author": "",
