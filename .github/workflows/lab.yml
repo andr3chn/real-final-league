@@ -1,0 +1,12 @@
+name: lab
+on: { push: { branches: [lab], paths: ['fetch.mjs'] } }
+permissions: { contents: write }
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node fetch.mjs 2>&1 | tee log.txt
+      - run: git config user.name lab && git config user.email lab@users.noreply.github.com && git add -A && git commit -qm data && git push
+        if: always()
