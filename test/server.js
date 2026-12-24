@@ -22,7 +22,7 @@ if(process.argv[1].endsWith('server.js')){
  finishWeek(raw,10,{1:1300,2:1200,3:1200,4:1210,5:1250,6:1180,7:1290,8:1400,9:1150,10:1260});
  c.t=wheelTime(10)-20*36e5;await app.tick();c.t=wheelTime(10)-30*6e4;await app.tick();s=await app.state(me);assert.equal(s.night.up,4);assert(s.night.opens==wheelTime(10));await assert.rejects(app.act(U[4],'spin'));
  c.t=wheelTime(10)+1000;await app.tick();await assert.rejects(app.act(U[1],'spin'),/Jake/);const r=await Promise.allSettled([app.act(U[4],'spin'),app.act(U[4],'spin')]);s=await app.state(me);assert.equal(s.spins.length,1);assert.equal(s.slices.length,12);assert.equal(s.owed.filter(o=>o.m==4&&!o.done).length,1);assert.equal(s.owed.find(o=>o.m==4&&!o.done).due,Date.UTC(2027,0,4,7,59));
- assert.equal(s.night.up,7);await assert.rejects(app.act(U[7],'spin'));c.t=s.night.opens+121e3;await app.tick();s=await app.state(me);assert.equal(s.spins.length,2);assert(s.spins[0].auto);assert(!s.owed.some(o=>o.spin&&!o.done));assert.equal(s.night.week,12);
+ assert.equal(s.night.up,7);await assert.rejects(app.act(U[7],'spin'));c.t=s.night.opens+1e3;await app.tick();assert.equal((await app.state(me)).spins.length,1);c.t+=121e3;await app.tick();s=await app.state(me);assert.equal(s.spins.length,2);assert(s.spins[0].auto);assert(!s.owed.some(o=>o.spin&&!o.done));assert.equal(s.night.week,12);
  // late forfeits earn one extra spin each, once
  c.t=Date.UTC(2027,0,4,9);await app.tick();await app.tick();s=await app.state(me);assert.equal(s.owed.filter(o=>o.spin&&!o.done).length,2);
  const nl=(await app.act(me,'newlink',{id:4})).links.find(l=>l.id==4);assert.equal(await app.auth(L[3].k),null);assert(await app.auth(nl.k));
