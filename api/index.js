@@ -21,6 +21,13 @@ export default async function handler(req, res, injected) {
       if (stayed && Date.now() - t0 < 270e3) { await new Promise(r => setTimeout(r, 15e3)); next = await beat(); }
       return send(200, { ok: 1, next, timer: (await a.kv('timer'))?.at || null });
     }
+    const body = async () => { let b = req.body; if (b === undefined) { b = ''; for await (const c of req) { b += c; if (b.length > 2e4) throw Object.assign(new Error('Too long'), { code: 413 }); } } return typeof b === 'string' ? (b ? JSON.parse(b) : {}) : b || {}; };
+    if (what === 'enter' && req.method === 'POST' && /application\/json/.test(req.headers['content-type'] || '')) {
+      const m = await a.enter((await body()).code, req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '');
+      res.setHeader('set-cookie', `rfl=${encodeURIComponent(await a.tokenFor(m.id, m.ver))}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${/^(localhost|127)/.test(host) ? '' : '; Secure'}`);
+      await a.tick().catch(e => console.error('tick', e)); await a.seen(m);
+      return send(200, await a.state(m));
+    }
     const token = req.headers['x-k'] || u.searchParams.get('k') || decodeURIComponent(cookie(req, 'rfl') || '');
     let me = await a.auth(token); if (!me && cookie(req, 'rfl')) me = await a.auth(decodeURIComponent(cookie(req, 'rfl')));
     if (what === 'manifest') {
@@ -31,9 +38,7 @@ export default async function handler(req, res, injected) {
     if (token !== decodeURIComponent(cookie(req, 'rfl') || '')) res.setHeader('set-cookie', `rfl=${encodeURIComponent(await a.tokenFor(me.id, me.ver))}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${/^(localhost|127)/.test(host) ? '' : '; Secure'}`);
     if (req.method === 'POST') {
       if (!/application\/json/.test(req.headers['content-type'] || '')) return send(415, { error: 'json' });
-      let b = req.body; if (b === undefined) { b = ''; for await (const c of req) { b += c; if (b.length > 2e4) return send(413, { error: 'Too long' }); } }
-      if (typeof b === 'string') b = b ? JSON.parse(b) : {};
-      const extra = await a.act(me, what, b || {});
+      const extra = await a.act(me, what, await body());
       if (extra) { const m = extra.links?.find(l => l.id === me.id); if (what === 'newlink' && m) res.setHeader('set-cookie', `rfl=${encodeURIComponent(m.k)}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${/^(localhost|127)/.test(host) ? '' : '; Secure'}`); return send(200, extra); }
     } else if (what !== 'state') return send(405, { error: 'method' });
     await a.tick().catch(e => { if (e.setup) throw e; console.error('tick', e); }); await a.seen(me);
