@@ -1,0 +1,54 @@
+ 0    0.88-  4.90  Inna dis yah town, Andre an James a play MUSICAL CHAIRS.
+ 1    5.52-  9.14  An dem nah play wid two man. Dem a play wid TEN.
+ 2    9.96- 14.58  Music start! Five man run dis way. Five man run dat way.
+ 3   15.20- 19.29  Clingan DIZZY. Kawhi nah seh one word.
+ 4   20.09- 25.13  Scottie Barnes a run like him know di road, cause him move house every WEEK.
+ 5   25.83- 28.35  Neighbour bawl out, "A who a play fi WHO?"
+ 6   29.35- 33.31  NOBODY know! Not even di RAASCLAAT referee!
+ 7   34.25- 35.43  Den di music STOP.
+ 8   36.19- 41.01  Everybody drop inna one chair. Ten man. Ten chair.
+ 9   41.93- 45.01  One man lef standin. ANDRE.
+10   46.15- 47.61  An yuh know di worst part?
+11   48.53- 50.96  A fi HIM BOMBOCLAAT CHAIRS!
+
+voice ends 50.96
+
+captions:
+  0.88 Inna dis yah town,
+  2.36 Andre an James a
+  3.54 play *MUSICAL *CHAIRS.
+  5.52 An dem nah play
+  6.48 wid two man.
+  7.92 Dem a play wid *TEN.
+  9.96 Music start!
+ 11.30 Five man run dis
+ 12.48 way.
+ 13.18 Five man run dat
+ 14.36 way.
+ 15.20 Clingan *DIZZY.
+ 17.38 Kawhi nah seh one
+ 18.87 word.
+ 20.09 Scottie Barnes a
+ 21.23 run like him know
+ 22.25 di road,
+ 23.09 cause him move
+ 23.91 house every *WEEK.
+ 25.83 Neighbour bawl
+ 26.69 out, “A who a
+ 27.77 play fi *WHO?”
+ 29.35 *NOBODY know!
+ 31.01 Not even di
+ 31.83 *RAASCLAAT
+ 32.69 referee!
+ 34.25 Den di music *STOP.
+ 36.19 Everybody drop
+ 37.19 inna one chair.
+ 38.93 Ten man.
+ 40.25 Ten chair.
+ 41.93 One man lef
+ 42.85 standin.
+ 44.51 *ANDRE.
+ 46.15 An yuh know di
+ 46.79 worst part?
+ 48.53 A fi *HIM
+ 49.29 *BOMBOCLAAT *CHAIRS!

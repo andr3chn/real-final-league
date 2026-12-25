@@ -1,0 +1,54 @@
+ 0    0.76-  4.66  Inna dis yah town, LEBRON JAMES a come a Andre yard!
+ 1    5.44- 11.60  Andre buy balloon. Him buy banner. Him buy one CRISS CAKE wid big writin.
+ 2   12.38- 15.32  "WELCOME, LEBRON! LOVE, ANDRE."
+ 3   16.26- 20.24  LeBron cut one slice. Him never even SWALLOW yet.
+ 4   21.10- 25.86  Andre phone ring. "Avdija AN Podziemski? COME FI HIM!"
+ 5   26.96- 31.79  Two days! Di man have LeBron fi TWO RAASCLAAT DAYS!
+ 6   32.97- 38.35  So LeBron reach a Aiden gate, wid Randle, an wid di cake.
+ 7   38.43- 44.17  Aiden eye full a water. "Yuh bring CAKE fi mi?" Him open di box.
+ 8   45.33- 48.31  "Love, ANDRE." Scratch out.
+ 9   49.27- 53.83  Under dat... "Love, JAMES." Scratch out TOO.
+10   54.91- 58.23  An one piece a di BOMBOCLAAT cake MISSIN.
+
+voice ends 58.23
+
+captions:
+  0.76 Inna dis yah town,
+  2.22 *LEBRON *JAMES a
+  3.34 come a Andre yard!
+  5.44 Andre buy
+  6.14 balloon.
+  7.24 Him buy banner.
+  8.88 Him buy one *CRISS
+ 10.14 *CAKE wid big writin.
+ 12.38 *“WELCOME, *LEBRON!
+ 14.26 *LOVE, *ANDRE.”
+ 16.26 LeBron cut one
+ 17.40 slice.
+ 18.54 Him never even
+ 19.52 *SWALLOW yet.
+ 21.10 Andre phone ring.
+ 22.86 “Avdija *AN
+ 23.66 Podziemski?
+ 25.12 *COME *FI *HIM!”
+ 26.96 Two days!
+ 28.70 Di man have
+ 29.38 LeBron fi *TWO
+ 30.52 *RAASCLAAT *DAYS!
+ 32.97 So LeBron reach a
+ 34.23 Aiden gate,
+ 35.31 wid Randle,
+ 36.51 an wid di cake.
+ 38.43 Aiden eye full a
+ 39.45 water.
+ 40.99 “Yuh bring *CAKE
+ 41.79 fi mi?”
+ 43.11 Him open di box.
+ 45.33 “Love, *ANDRE.”
+ 47.57 Scratch out.
+ 49.27 Under dat…
+ 50.65 “Love, *JAMES.”
+ 52.81 Scratch out *TOO.
+ 54.91 An one piece a di
+ 56.47 *BOMBOCLAAT cake
+ 57.81 *MISSIN.

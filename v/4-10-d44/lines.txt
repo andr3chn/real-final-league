@@ -1,0 +1,53 @@
+ 0    0.38-  3.82  Inna dis yah town, Jake find one TIME MACHINE.
+ 1    4.42-  8.38  Him press di button. VOOM! Di door open.
+ 2    9.30- 16.54  Jake step out an look round. Him see KYRIE. Him see A.D. Him see INGRAM.
+ 3   17.52- 22.72  Jake eye dem BRIGHT. "Lawd! A di best team inna di WORLD!"
+ 4   23.64- 28.72  Thomas seh, "Yes, Jake. Di BEST. Jus sign yah so."
+ 5   29.76- 36.27  An Thomas tek Bam, Brunson AN Jarrett Allen, an walk weh SOFT, SOFT.
+ 6   37.17- 42.47  Jake carry dem home an seh, "Championship a come!"
+ 7   42.49- 48.61  Him pickney look pon di calendar. "Daddy... a weh YEAR yuh tink dis is?"
+ 8   49.71- 53.05  Jake stop. Him look dung inna him truck.
+ 9   54.27- 57.97  FOUR HUNDRED roll a BOMBOCLAAT TOILET PAPER.
+
+voice ends 57.97
+
+captions:
+  0.38 Inna dis yah town,
+  1.90 Jake find one
+  2.92 *TIME *MACHINE.
+  4.42 Him press di button.
+  6.18 *VOOM!
+  7.40 Di door open.
+  9.30 Jake step out an
+ 10.48 look round.
+ 11.84 Him see *KYRIE.
+ 13.60 Him see *A.D.
+ 15.30 Him see *INGRAM.
+ 17.52 Jake eye dem *BRIGHT.
+ 19.56 “Lawd!
+ 20.62 A di best team
+ 21.72 inna di *WORLD!”
+ 23.64 Thomas seh, “Yes,
+ 25.20 Jake.
+ 26.26 Di *BEST.
+ 27.74 Jus sign yah so.”
+ 29.76 An Thomas tek Bam,
+ 31.56 Brunson *AN
+ 32.64 Jarrett Allen,
+ 34.02 an walk weh *SOFT,
+ 35.66 *SOFT.
+ 37.17 Jake carry dem
+ 38.13 home an seh,
+ 39.39 “Championship a
+ 40.99 come!”
+ 42.49 Him pickney look
+ 43.39 pon di calendar.
+ 45.51 “Daddy…
+ 46.79 a weh *YEAR yuh
+ 47.71 tink dis is?”
+ 49.71 Jake stop.
+ 51.47 Him look dung
+ 52.29 inna him truck.
+ 54.27 *FOUR *HUNDRED roll
+ 55.79 a *BOMBOCLAAT
+ 56.95 *TOILET *PAPER.

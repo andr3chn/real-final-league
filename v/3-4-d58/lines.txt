@@ -1,0 +1,59 @@
+ 0    0.82-  3.98  Inna dis yah town, James fall in LOVE.
+ 1    4.38-  7.26  Him see Cade Cunningham an drop pon one knee.
+ 2    7.98- 12.12  "Cade, mi wi gi up EVERYTING fi yuh." An him do it!
+ 3   13.06- 16.96  Maxey, LaMelo AN Keyonte, gone to Jake.
+ 4   17.64- 22.10  Big, big WEDDIN. White suit. Steel band.
+ 5   22.80- 27.40  James a bawl like baby. "FOREVER, Cade. FOREVER!"
+ 6   28.58- 34.99  Not even ONE WEEK later, Cade deh a Evan gate wid him suitcase, still a hold di FLOWERS.
+ 7   35.69- 39.93  Evan run go a James yard. "James! Wha happen to CADE?"
+ 8   40.63- 42.13  James seh, "Cade WHO?"
+ 9   43.21- 46.33  Steel band a play. White suit back on.
+10   47.23- 52.13  An who a walk dung di aisle? Nikola FUCKING JOKIC.
+11   53.07- 57.53  Di pastor look pon James an seh, "Same BOMBOCLAAT vows?"
+
+voice ends 57.53
+
+captions:
+  0.82 Inna dis yah town,
+  2.20 James fall in *LOVE.
+  4.38 Him see Cade
+  5.26 Cunningham an
+  6.06 drop pon one knee.
+  7.98 “Cade, mi wi gi
+  9.36 up *EVERYTING fi
+ 10.46 yuh.”
+ 11.34 An him do it!
+ 13.06 Maxey,
+ 14.10 LaMelo *AN
+ 15.06 Keyonte,
+ 15.98 gone to Jake.
+ 17.64 Big, big *WEDDIN.
+ 20.00 White suit.
+ 21.26 Steel band.
+ 22.80 James a bawl like
+ 24.24 baby.
+ 25.28 *“FOREVER, Cade.
+ 26.82 *FOREVER!”
+ 28.58 Not even *ONE *WEEK
+ 29.96 later,
+ 30.98 Cade deh a Evan
+ 32.18 gate wid him
+ 32.85 suitcase,
+ 33.71 still a hold di
+ 34.51 *FLOWERS.
+ 35.69 Evan run go a
+ 36.81 James yard.
+ 37.93 “James!
+ 38.91 Wha happen to *CADE?”
+ 40.63 James seh,
+ 41.67 “Cade *WHO?”
+ 43.21 Steel band a play.
+ 44.95 White suit back on.
+ 47.23 An who a walk
+ 48.35 dung di aisle?
+ 50.19 Nikola *FUCKING
+ 51.53 *JOKIC.
+ 53.07 Di pastor look
+ 53.91 pon James an seh,
+ 55.81 “Same *BOMBOCLAAT
+ 57.07 vows?”

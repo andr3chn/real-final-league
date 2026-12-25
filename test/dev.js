@@ -1,0 +1,8 @@
+// Local server with the real snapshot: node test/dev.js [scene]
+import http from 'node:http';import fs from 'node:fs';import handler from'../api/index.js';import{harness,finishWeek}from'./server.js';import{wheelTime}from'../lib/league.js';
+const scene=process.argv[2]||'now',h=await harness(Date.UTC(2026,11,24,11),3000);const t0=Date.now();let base=h.c.t;Object.defineProperty(h.c,'t',{get:()=>base+Date.now()-t0,set:v=>base=v-(Date.now()-t0)});
+const me=await h.app.auth('test-setup-code');await h.app.tick();const L=(await h.app.act(me,'links')).links;const U={};for(const l of L)U[l.id]=await h.app.auth(l.k);
+if(scene!='now'){await h.app.act(U[10],'idea',{text:'Order for the whole table in a pirate voice'});await h.app.act(U[6],'idea',{text:"Wear a rival school's shirt to a home game"});for(const k of[2,3,4])await h.app.act(U[k],'vote',{id:1});await h.app.act(U[2],'vote',{id:2})}
+if(scene=='night'){finishWeek(h.raw,10,{1:1300,2:1200,3:1200,4:1210,5:1250,6:1180,7:1290,8:1400,9:1150,10:1260});h.c.t=wheelTime(10)-20*36e5;await h.app.tick();h.c.t=wheelTime(10)-9e3;await h.app.tick()}
+const mime={html:'text/html',js:'text/javascript',png:'image/png',css:'text/css',woff2:'font/woff2'};
+http.createServer((q,r)=>{const u=new URL(q.url,'http://x');if(u.pathname=='/api')return handler(q,r,h.app);const f='public'+(u.pathname=='/'?'/index.html':u.pathname);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',mime[f.split('.').pop()]||'text/plain');r.end(fs.readFileSync(f))}).listen(+process.env.PORT||4100,()=>{fs.writeFileSync('test/links.json',JSON.stringify(Object.fromEntries(L.map(l=>[l.name,l.k]))));console.log('up',scene)});

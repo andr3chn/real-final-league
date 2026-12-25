@@ -1,0 +1,60 @@
+ 0    0.72-  3.66  Inna dis yah town, Andre buy one MINIBUS.
+ 1    4.58- 11.70  Him drive a James gate an load up FOUR man. McDaniels, Herro, Randle an Dosunmu.
+ 2   12.50- 18.42  Andre blow di horn. "Mi TEAM dis! Nobody a come off!"
+ 3   18.44- 23.33  First corner. Ding ding! Randle come off a AIDEN.
+ 4   24.27- 29.13  Next corner. Ding ding! Herro come off a THOMAS.
+ 5   30.15- 36.53  Andre a sweat now. Two lef. "Unnu a stay, right? RIGHT?"
+ 6   37.81- 43.23  McDaniels an Dosunmu look pon each other. Ding... DING.
+ 7   44.55- 45.53  "One stop, driver."
+ 8   46.55- 53.49  Andre mash brakes. Him look out di window. Same road. Same gate.
+ 9   54.11- 57.55  Same RAASCLAAT man a wave. JAMES.
+10   58.78- 65.32  Him drive all bout di town, bun out all a him GAS, fi carry di man dem BOMBOCLAAT HOME!
+
+voice ends 65.32
+
+captions:
+  0.72 Inna dis yah town,
+  2.12 Andre buy one
+  3.12 *MINIBUS.
+  4.58 Him drive a James
+  5.70 gate an load up
+  6.68 *FOUR man.
+  8.02 McDaniels, Herro,
+ 10.18 Randle an
+ 11.22 Dosunmu.
+ 12.50 Andre blow di horn.
+ 14.36 “Mi *TEAM dis!
+ 15.82 Nobody a come off!”
+ 18.44 First corner.
+ 20.04 Ding ding!
+ 21.70 Randle come off a
+ 22.91 *AIDEN.
+ 24.27 Next corner.
+ 25.81 Ding ding!
+ 27.45 Herro come off a
+ 28.59 *THOMAS.
+ 30.15 Andre a sweat now.
+ 32.29 Two lef.
+ 34.17 “Unnu a stay, right?
+ 36.09 *RIGHT?”
+ 37.81 McDaniels an
+ 38.77 Dosunmu look pon
+ 40.03 each other.
+ 41.53 Ding…
+ 42.83 *DING.
+ 44.55 “One stop,
+ 45.11 driver.”
+ 46.55 Andre mash brakes.
+ 48.77 Him look out di
+ 49.51 window.
+ 50.95 Same road.
+ 52.55 Same gate.
+ 54.11 Same *RAASCLAAT
+ 55.39 man a wave.
+ 56.93 *JAMES.
+ 58.78 Him drive all
+ 59.86 bout di town,
+ 60.94 bun out all a him
+ 62.02 *GAS, fi carry di
+ 63.36 man dem
+ 63.94 *BOMBOCLAAT *HOME!

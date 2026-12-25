@@ -1,0 +1,21 @@
+{
+  "name": "real-final-league",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "check": "for f in api/*.js lib/*.js public/app.js public/sw.js; do node --check $f || exit 1; done"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "postgres": "^4.3.0",
+    "web-push": "^4.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "playwright-core": "^1.66.1"
+  },
+  "type": "module"
+}

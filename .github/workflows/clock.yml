@@ -1,0 +1,26 @@
+# Backup for Vercel's own timer. GitHub often starts these late, so any run that begins within
+# six hours of a wheel night stays up and sees it through. The app says when the next moment is.
+name: clock
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+    - cron: '41 22,23 * * 1'
+    - cron: '11,26,41,56 0-3 * * 2'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: clock
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - run: |
+          ping() { curl -fsS -m 100 'https://real-final-league.vercel.app/api?do=tick' || true; }
+          next=0
+          read_next() { n=$(ping | grep -oE '"next":[0-9]+' | cut -d: -f2 || true); [ -n "$n" ] && next=$((n / 1000)); echo "$(date -u +%T) next $(date -u -d @$next)"; return 0; }
+          read_next
+          while [ $((next - $(date +%s))) -lt 19800 ] && [ $((next - $(date +%s))) -gt -7200 ]; do
+            if [ $((next - $(date +%s))) -gt 240 ]; then sleep 180; else sleep 20; fi
+            read_next
+          done

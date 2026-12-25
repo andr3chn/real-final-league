@@ -1,0 +1,62 @@
+ 0    0.72-  4.16  Inna dis yah town, one TAXI MAN a get RICH.
+ 1    5.00-  9.04  Every week, same passenger. FRANZ WAGNER.
+ 2    9.62- 13.18  Darin house. James house. Ishaan house.
+ 3   13.48- 20.88  FOUR team inna SIXTEEN days! Franz nuh have a address. Him have a RAASCLAAT PUNCH CARD.
+ 4   21.68- 27.18  Now di taxi stop a Jake gate. Jake look pon Franz. Jake look pon di suitcase.
+ 5   27.88- 31.14  It have more STICKER dan suitcase.
+ 6   31.20- 33.66  Any sensible man would a ask one QUESTION.
+ 7   34.34- 40.72  Jake seh, "Beautiful! Tek TOWNS!" Karl-Anthony FUCKING TOWNS!
+ 8   41.47- 46.79  Franz go inside. Jake lock di door. Night come.
+ 9   46.79- 52.45  Jake peep out di window. Di taxi still deh deh. Engine a RUN.
+10   53.55- 54.73  "Go home, driver!"
+11   55.59- 60.53  Taxi man seh, "Nah, boss. Mi know how dis BOMBOCLAAT ting go."
+
+voice ends 60.53
+
+captions:
+  0.72 Inna dis yah
+  1.36 town, one *TAXI
+  3.04 *MAN a get *RICH.
+  5.00 Every week,
+  6.16 same passenger.
+  7.76 *FRANZ *WAGNER.
+  9.62 Darin house.
+ 10.88 James house.
+ 12.20 Ishaan house.
+ 13.48 *FOUR team inna
+ 14.54 *SIXTEEN days!
+ 16.48 Franz nuh have a
+ 17.32 address.
+ 17.80 Him have a
+ 19.18 *RAASCLAAT *PUNCH
+ 20.46 *CARD.
+ 21.68 Now di taxi stop
+ 22.66 a Jake gate.
+ 23.72 Jake look pon Franz.
+ 25.56 Jake look pon di
+ 26.46 suitcase.
+ 27.88 It have more
+ 28.60 *STICKER dan
+ 29.30 suitcase.
+ 31.20 Any sensible man
+ 32.18 would a ask one
+ 33.12 *QUESTION.
+ 34.34 Jake seh,
+ 35.40 “Beautiful!
+ 36.77 Tek *TOWNS!”
+ 38.18 Karl-Anthony
+ 39.46 *FUCKING *TOWNS!
+ 41.47 Franz go inside.
+ 43.23 Jake lock di door.
+ 45.35 Night come.
+ 46.79 Jake peep out di
+ 47.91 window.
+ 49.07 Di taxi still deh
+ 50.47 deh.
+ 51.49 Engine a *RUN.
+ 53.55 “Go home,
+ 54.27 driver!”
+ 55.59 Taxi man seh, “Nah,
+ 57.11 boss.
+ 58.29 Mi know how dis
+ 59.29 *BOMBOCLAAT ting go.”

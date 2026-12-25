@@ -1,0 +1,61 @@
+ 0    0.74-  4.20  Inna dis yah town, Darin yard a one AIRPORT.
+ 1    4.72- 10.78  Scottie Barnes land. Darin run out wid flowers. "Welcome HOME, Scottie!"
+ 2   11.44- 13.58  Scottie nah even tek off him NECK PILLOW.
+ 3   14.30- 16.97  Darin cook dinner. Scottie a watch di CLOCK.
+ 4   17.61- 21.35  Darin show him di bedroom. Scottie ask weh di WIFI deh.
+ 5   22.65- 29.25  THREE DAYS LATER... BING BONG! "Flight to JAMES, now boardin!"
+ 6   30.05- 34.87  Darin run behind him. "Scottie! Mi cook BREAKFAST!"
+ 7   35.63- 40.93  Scottie GONE. Di man never even BLOODCLAAT wave!
+ 8   42.07- 45.32  Darin siddung inna di empty airport an bawl.
+ 9   46.32- 50.00  Den one likkle voice behind him seh, "Mr. Darin?"
+10   50.86- 55.32  KUMINGA. Same chair. Same bag.
+11   56.32- 59.44  "Dem figet fi call MY BOMBOCLAAT FLIGHT."
+
+voice ends 59.44
+
+captions:
+  0.74 Inna dis yah town,
+  2.26 Darin yard a one
+  3.56 *AIRPORT.
+  4.72 Scottie Barnes land.
+  7.00 Darin run out wid
+  8.34 flowers.
+  9.40 “Welcome *HOME,
+ 10.24 Scottie!”
+ 11.44 Scottie nah even
+ 12.52 tek off him *NECK
+ 13.32 *PILLOW.
+ 14.30 Darin cook dinner.
+ 15.74 Scottie a watch
+ 16.53 di *CLOCK.
+ 17.61 Darin show him di
+ 18.67 bedroom.
+ 19.59 Scottie ask weh
+ 20.49 di *WIFI deh.
+ 22.65 *THREE *DAYS
+ 23.59 *LATER…
+ 25.21 *BING *BONG!
+ 26.73 “Flight to *JAMES,
+ 28.25 now boardin!”
+ 30.05 Darin run behind
+ 31.37 him.
+ 32.15 “Scottie!
+ 33.45 Mi cook
+ 33.99 *BREAKFAST!”
+ 35.63 Scottie *GONE.
+ 37.69 Di man never even
+ 39.43 *BLOODCLAAT wave!
+ 42.07 Darin siddung
+ 43.14 inna di empty
+ 43.94 airport an bawl.
+ 46.32 Den one likkle
+ 47.34 voice behind him
+ 48.36 seh, “Mr.
+ 49.52 Darin?”
+ 50.86 *KUMINGA.
+ 52.70 Same chair.
+ 54.42 Same bag.
+ 56.32 “Dem figet fi
+ 57.28 call *MY
+ 58.02 *BOMBOCLAAT
+ 58.92 *FLIGHT.”

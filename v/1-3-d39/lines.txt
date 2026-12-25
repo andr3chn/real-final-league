@@ -1,0 +1,59 @@
+ 0    0.36-  6.90  Inna dis yah town, it almost MIDNIGHT. Andre an James jus finish ONE trade.
+ 1    6.90-  9.26  Dem shake hand. Dem go a dem bed.
+ 2   10.42- 13.96  ONE HOUR later... bam bam bam pon di door!
+ 3   14.72- 16.54  "Yuh SLEEPIN?" "...No."
+ 4   17.52- 20.50  "ANOTHER ONE?" "ANOTHER BLOODCLAAT ONE!"
+ 5   21.10- 24.58  So inna dem PYJAMAS, dem a swap man cross di road.
+ 6   25.04- 30.48  Kawhi go a James. Clingan go a Andre. LeBron a hold one PILLOW.
+ 7   31.72- 40.72  Den two weeks pass. An James seh, "Yow. Tek back Kawhi." An Andre seh, "Awright. Tek back CLINGAN."
+ 8   41.34- 46.56  So Kawhi an Clingan a walk cross di same road AGAIN. Dem meet inna di middle.
+ 9   47.16- 49.64  Clingan seh, "Wha did di POINT?"
+10   50.68- 55.75  Kawhi tink bout it. Long, long time.
+11   55.75- 57.05  "...BOMBOCLAAT."
+
+voice ends 57.05
+
+captions:
+  0.36 Inna dis yah
+  1.02 town, it almost
+  2.66 *MIDNIGHT.
+  3.92 Andre an James
+  4.94 jus finish *ONE
+  6.00 trade.
+  6.90 Dem shake hand.
+  8.28 Dem go a dem bed.
+ 10.42 *ONE *HOUR later…
+ 12.14 bam bam bam pon
+ 13.52 di door!
+ 14.72 “Yuh *SLEEPIN?”
+ 16.44 “…No.”
+ 17.52 *“ANOTHER *ONE?”
+ 18.80 *“ANOTHER
+ 19.34 *BLOODCLAAT *ONE!”
+ 21.10 So inna dem
+ 21.78 *PYJAMAS,
+ 22.70 dem a swap man
+ 23.76 cross di road.
+ 25.04 Kawhi go a James.
+ 26.72 Clingan go a Andre.
+ 28.56 LeBron a hold one
+ 30.18 *PILLOW.
+ 31.72 Den two weeks pass.
+ 33.62 An James seh, “Yow.
+ 35.62 Tek back Kawhi.”
+ 37.52 An Andre seh,
+ 38.64 “Awright.
+ 39.64 Tek back
+ 40.22 *CLINGAN.”
+ 41.34 So Kawhi an
+ 42.16 Clingan a walk
+ 43.28 cross di same
+ 44.14 road *AGAIN.
+ 45.30 Dem meet inna di
+ 46.24 middle.
+ 47.16 Clingan seh,
+ 48.56 “Wha did di *POINT?”
+ 50.68 Kawhi tink bout it.
+ 52.82 Long,
+ 53.62 long time.
+ 55.75 *“…BOMBOCLAAT.”

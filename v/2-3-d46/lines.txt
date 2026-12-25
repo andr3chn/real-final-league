@@ -1,0 +1,59 @@
+ 0    0.84-  4.90  Inna dis yah town, Darin an James decide fi swap HOUSE.
+ 1    5.82- 10.66  SEVEN big man. Fridge, bed, couch, di whole a it.
+ 2   11.58- 17.85  James a push. Darin a pull. Mobley get stuck inna di doorway.
+ 3   18.75- 21.41  Kessler a carry di fridge pon him HEAD.
+ 4   22.35- 26.53  All day dem a sweat. MAWNIN, NOON an NIGHT.
+ 5   27.55- 32.15  Finally, everyting inside. James siddung inna him chair.
+ 6   32.89- 40.68  Barnes, Bridges an Hartenstein siddung side a him. "Yes, man. HOME at last."
+ 7   41.88- 43.18  Eight days later...
+ 8   44.20- 51.86  Beep. Beep. Beep. Di same RAASCLAAT truck a REVERSE.
+ 9   51.94- 54.80  All THREE a dem a pack fi go a Andre yard.
+10   55.72- 62.34  Di moving man look pon James an seh, "Boss. Mi never even tek off mi BOMBOCLAAT GLOVES!"
+
+voice ends 62.34
+
+captions:
+  0.84 Inna dis yah town,
+  2.40 Darin an James
+  3.46 decide fi swap
+  4.44 *HOUSE.
+  5.82 *SEVEN big man.
+  7.60 Fridge, bed,
+  9.18 couch, di whole a
+ 10.52 it.
+ 11.58 James a push.
+ 13.36 Darin a pull.
+ 15.47 Mobley get stuck
+ 16.95 inna di doorway.
+ 18.75 Kessler a carry
+ 20.05 di fridge pon him
+ 21.11 *HEAD.
+ 22.35 All day dem a sweat.
+ 24.39 *MAWNIN,
+ 25.33 *NOON an *NIGHT.
+ 27.55 Finally,
+ 28.45 everyting inside.
+ 30.49 James siddung
+ 31.43 inna him chair.
+ 32.89 Barnes,
+ 33.77 Bridges an
+ 34.77 Hartenstein
+ 35.71 siddung side a him.
+ 37.71 “Yes, man.
+ 39.15 *HOME at last.”
+ 41.88 Eight days
+ 42.80 later…
+ 44.20 Beep.
+ 45.24 Beep.
+ 46.32 Beep.
+ 47.84 Di same *RAASCLAAT
+ 49.58 truck a *REVERSE.
+ 51.94 All *THREE a dem a
+ 53.00 pack fi go a
+ 53.96 Andre yard.
+ 55.72 Di moving man
+ 56.60 look pon James an
+ 57.66 seh, “Boss.
+ 59.42 Mi never even tek
+ 60.54 off mi *BOMBOCLAAT
+ 61.82 *GLOVES!”

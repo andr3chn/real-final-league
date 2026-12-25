@@ -1,0 +1,60 @@
+ 0    0.36-  3.48  Inna dis yah town, James a run one GUEST HOUSE.
+ 1    4.14-  7.92  Darin drop off Franz Wagner, an drive weh wid SENGUN.
+ 2    8.64- 13.10  James seh, "Franz! Mi bredda! Mek yuhself at HOME!"
+ 3   13.76- 21.53  So Franz unpack. Him hang up him picture. Him paint di WALL. Him even plant one likkle TREE.
+ 4   22.55- 28.55  FOUR DAYS LATER... knock knock. "Yow, Franz. Checkout a ELEVEN."
+ 5   29.47- 32.21  "But James, mi jus water di TREE!"
+ 6   33.13- 34.85  "LEF DI BOMBOCLAAT TREE!"
+ 7   35.85- 40.89  Franz deh a road wid him suitcase. Him look back one last time.
+ 8   41.85- 47.23  Tyler Herro inna him bed. Tyler Herro inna him SLIPPERS.
+ 9   48.01- 54.31  Den him phone buzz. A James. Franz smile. "Him MISS mi."
+10   55.41- 58.68  Him open it. ONE STAR.
+11   59.88- 62.02  "Guest leave a FUCKING TREE."
+
+voice ends 62.02
+
+captions:
+  0.36 Inna dis yah town,
+  1.68 James a run one
+  2.80 *GUEST *HOUSE.
+  4.14 Darin drop off
+  5.22 Franz Wagner,
+  6.50 an drive weh wid
+  7.48 *SENGUN.
+  8.64 James seh, “Franz!
+ 10.58 Mi bredda!
+ 11.84 Mek yuhself at
+ 12.74 *HOME!”
+ 13.76 So Franz unpack.
+ 14.96 Him hang up him
+ 16.40 picture.
+ 16.80 Him paint di *WALL.
+ 19.22 Him even plant
+ 20.54 one likkle *TREE.
+ 22.55 *FOUR *DAYS
+ 23.27 *LATER…
+ 24.45 knock knock.
+ 25.99 “Yow, Franz.
+ 27.45 Checkout a
+ 28.13 *ELEVEN.”
+ 29.47 “But James,
+ 30.73 mi jus water di
+ 31.85 *TREE!”
+ 33.13 *“LEF *DI
+ 33.63 *BOMBOCLAAT *TREE!”
+ 35.85 Franz deh a road
+ 36.97 wid him suitcase.
+ 38.67 Him look back one
+ 40.01 last time.
+ 41.85 Tyler Herro inna
+ 43.51 him bed.
+ 44.83 Tyler Herro inna
+ 46.35 him *SLIPPERS.
+ 48.01 Den him phone buzz.
+ 50.05 A James.
+ 51.65 Franz smile.
+ 53.43 “Him *MISS mi.”
+ 55.41 Him open it.
+ 57.66 *ONE *STAR.
+ 59.88 “Guest leave a
+ 61.00 *FUCKING *TREE.”

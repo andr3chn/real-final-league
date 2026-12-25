@@ -1,0 +1,55 @@
+ 0    0.70-  3.14  Inna dis yah town, Ishaan love BRAND NAME.
+ 1    3.20-  9.68  Him go a James shop. James seh, "Mi have FRANZ. Mi have JA. Mi have LAVINE."
+ 2   10.16- 14.88  Ishaan seh, "How much?" James seh, "Jus four likkle man yuh nah use."
+ 3   15.22- 19.27  Ishaan seh, "DONE!" Him never even ask fi di RECEIPT.
+ 4   19.97- 23.53  Ishaan walk through town like PRINCE. Everybody a look!
+ 5   24.29- 30.27  Den Franz gone a Jake. An Ishaan sen LaVine go a Darin. "Bye bye! Nuh come back!"
+ 6   31.19- 33.47  Two days later. Knock knock.
+ 7   34.17- 39.45  Ishaan open di door. LAVINE. Wid one note pon him chest.
+ 8   40.31- 48.60  Ishaan read it slow. "Dear Ishaan. NO RAASCLAAT REFUNDS. Love, DARIN."
+ 9   49.70- 54.14  LaVine seh, "So... mi old BOMBOCLAAT room still free?"
+
+voice ends 54.14
+
+captions:
+  0.70 Inna dis yah town,
+  1.80 Ishaan love *BRAND
+  2.92 *NAME.
+  3.20 Him go a James shop.
+  5.52 James seh,
+  6.36 “Mi have *FRANZ.
+  7.64 Mi have *JA.
+  8.74 Mi have *LAVINE.”
+ 10.16 Ishaan seh,
+ 11.02 “How much?”
+ 11.96 James seh,
+ 12.80 “Jus four likkle
+ 13.72 man yuh nah use.”
+ 15.22 Ishaan seh, *“DONE!”
+ 17.21 Him never even
+ 18.17 ask fi di
+ 18.73 *RECEIPT.
+ 19.97 Ishaan walk
+ 20.85 through town like
+ 21.77 *PRINCE.
+ 22.57 Everybody a look!
+ 24.29 Den Franz gone a
+ 25.31 Jake.
+ 26.05 An Ishaan sen
+ 26.87 LaVine go a Darin.
+ 28.55 “Bye bye!
+ 29.49 Nuh come back!”
+ 31.19 Two days later.
+ 32.83 Knock knock.
+ 34.17 Ishaan open di door.
+ 36.27 *LAVINE.
+ 37.63 Wid one note pon
+ 38.77 him chest.
+ 40.31 Ishaan read it slow.
+ 42.85 “Dear Ishaan.
+ 44.51 *NO *RAASCLAAT
+ 45.68 *REFUNDS.
+ 47.14 Love, *DARIN.”
+ 49.70 LaVine seh, “So…
+ 52.02 mi old *BOMBOCLAAT
+ 53.24 room still free?”
