@@ -99,7 +99,7 @@ const hd=(t,c='x tt')=>`${bk()}<header><h2 class="${c}" id="dh" tabindex="-1">${
 const tiles=(L,on)=>`<div class="gr" style="grid-template-columns:repeat(${L.length},1fr)">${L.map((t,i)=>`<div class="${on&&!i?'on':''}"><b>${t[0]}</b><span class="x ${t[3]||''}">${t[1]}</span><small>${t[2]}</small></div>`).join('')}</div>`;
 function trade(id){const r=S.trades.trades.find(x=>x.id==id);if(!r)return;const won=r.state=='win',O=[...r.sides].sort((a,b)=>b.gain-a.gain),W=O[0],wn=nm(W.m);
 const at=p=>!p.left?'':p.now==0?'Now a free agent. ':'Now with '+nm(p.now)+'. ',n=p=>`${p.g} game${p.g==1?'':'s'}${p.miss?`, missed ${p.miss}`:''}`;
-dlg(`${hd(ttl(r))}<p class="g">${td(r.at,1)}</p><p class="quip">${esc(r.line)}</p>
+dlg(`${hd(ttl(r))}<p class="g">${td(r.at,1)}</p>${r.top?`<p class="quip">${esc(r.top)}</p>`:''}<p class="quip">${esc(r.line)}</p>
 ${r.state=='undone'?'':tiles(O.map(s=>[nm(s.m),s.grade||'?',sg(s.gain)+' points']),won)}
 <p class="note">${r.state=='early'?`Grades start after a week. This was ${r.days?r.days+' day'+(r.days>1?'s':'')+' ago':'today'}.`:r.state=='undone'?'They reversed this one, so it doesn\'t get a grade.':r.state=='even'?'Within 15 points a week, so it\'s even.':r.state=='split'?'No clear winner between the three of them.':`That's ${Math.abs(W.w)} points a week for ${wn}.`}</p>
 ${O.map(s=>`<h3>${nm(s.m)} got</h3>${s.got.map(p=>`<button class="pl" data-tp="${p.id}"><b>${esc(p.n)}</b><span class="x"><span aria-hidden="true">${p.pre??'\u2013'}<i>\u2192</i>${p.post??'\u2013'}</span><span class="sr">${p.pre==null?'No games before':p.pre+' a game before'}, ${p.post==null?'no games since':p.post+' since'}</span></span><span class="g">${at(p)}${n(p)}</span></button>`).join('')}`).join('')}
