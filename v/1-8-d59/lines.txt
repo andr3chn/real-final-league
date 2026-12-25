@@ -1,58 +1,70 @@
- 0    0.86-  4.52  Inna dis yah town, everybody know seh Andre a TIEF.
- 1    5.24- 12.56  So when Andre knock pon Aston door an seh, "Mi want fi mek one FAIR trade," di whole street DROP dem shoppin.
- 2   13.58- 15.50  Aston get Castle AN Quickley.
- 3   16.18- 21.34  Andre get one man. JAMAL MURRAY. FNNNNNN!
- 4   22.46- 24.99  Aston count him finga dem. TEN.
- 5   25.77- 28.13  Him check him wallet. Still deh deh.
- 6   28.91- 32.67  Him seh, "Wait. A weh di RAASCLAAT catch?"
- 7   33.67- 39.21  Police search Andre pocket. NUTTEN. Dem search him shoes. NUTTEN.
- 8   40.15- 43.51  Dem seh, "Sorry, sah. Yuh is a honest man."
- 9   44.45- 46.73  Den di truck back door drop open.
-10   47.69- 53.69  Officer look inside. "Andre... a who own dis BOMBOCLAAT DOOR?"
-11   54.91- 57.99  Far, far weh, Thomas a shiver.
+ 0    0.38-  3.68  Inna dis yah town, everybody know seh Andre a TIEF.
+ 1    4.46- 11.10  So when Andre knock pon Aston door an seh, "Mi want fi mek one FAIR trade," di whole street DROP dem shoppin.
+ 2   11.88- 13.78  Aston get Castle AN Quickley.
+ 3   14.42- 19.08  Andre get one man. JAMAL MURRAY. FNNNNNN!
+ 4   20.30- 22.62  Aston count him finga dem. TEN.
+ 5   23.38- 25.65  Him check him wallet. Still deh deh.
+ 6   26.27- 29.85  Him seh, "Wait. A weh di RAASCLAAT catch?"
+ 7   30.79- 36.41  Police search Andre pocket. NUTTEN. Dem search him shoes. NUTTEN.
+ 8   37.23- 40.43  Dem seh, "Sorry, sah. Yuh is a honest man."
+ 9   41.35- 43.69  Den di truck back door drop open.
+10   44.37- 49.85  Officer look inside. "Andre... a who own dis BOMBOCLAAT DOOR?"
+11   51.01- 53.57  Far, far weh, Thomas a shiver.
+12   54.31- 58.13  But di real THEFT? A did JAMAL MURRAY!
+13   59.05- 64.47  Since him lef Aston yard, di man average TWENTY-NINE points an EIGHT assists.
+14   65.37- 66.33  FNNNNNN!
 
-voice ends 57.99
+voice ends 66.33
 
 captions:
-  0.86 Inna dis yah town,
-  2.48 everybody know
-  3.32 seh Andre a *TIEF.
-  5.24 So when Andre
-  6.10 knock pon Aston
-  7.18 door an seh,
-  8.18 “Mi want fi mek
-  9.18 one *FAIR trade,”
- 10.52 di whole street
- 11.56 *DROP dem shoppin.
- 13.58 Aston get Castle
- 14.84 *AN Quickley.
- 16.18 Andre get one man.
- 18.32 *JAMAL *MURRAY.
- 20.69 *FNNNNNN!
- 22.46 Aston count him
- 23.49 finga dem.
- 24.63 *TEN.
- 25.77 Him check him
- 26.43 wallet.
- 27.29 Still deh deh.
- 28.91 Him seh, “Wait.
- 31.03 A weh di
- 31.51 *RAASCLAAT catch?”
- 33.67 Police search
- 34.59 Andre pocket.
- 35.95 *NUTTEN.
- 37.11 Dem search him
- 37.81 shoes.
- 38.79 *NUTTEN.
- 40.15 Dem seh, “Sorry,
- 41.49 sah.
- 42.31 Yuh is a honest
- 43.21 man.”
- 44.45 Den di truck back
- 45.57 door drop open.
- 47.69 Officer look inside.
- 50.01 “Andre…
- 51.35 a who own dis
- 52.53 *BOMBOCLAAT *DOOR?”
- 54.91 Far, far weh,
- 56.91 Thomas a shiver.
+  0.38 Inna dis yah town,
+  1.76 everybody know
+  2.56 seh Andre a *TIEF.
+  4.46 So when Andre
+  5.32 knock pon Aston
+  6.30 door an seh,
+  7.20 “Mi want fi mek
+  8.00 one *FAIR trade,”
+  9.16 di whole street
+ 10.12 *DROP dem shoppin.
+ 11.88 Aston get Castle
+ 13.16 *AN Quickley.
+ 14.42 Andre get one man.
+ 16.40 *JAMAL *MURRAY.
+ 18.38 *FNNNNNN!
+ 20.30 Aston count him
+ 21.26 finga dem.
+ 22.30 *TEN.
+ 23.38 Him check him
+ 24.02 wallet.
+ 24.82 Still deh deh.
+ 26.27 Him seh, “Wait.
+ 28.17 A weh di
+ 28.65 *RAASCLAAT catch?”
+ 30.79 Police search
+ 31.69 Andre pocket.
+ 33.11 *NUTTEN.
+ 34.25 Dem search him
+ 34.99 shoes.
+ 36.03 *NUTTEN.
+ 37.23 Dem seh, “Sorry,
+ 38.35 sah.
+ 39.17 Yuh is a honest
+ 40.11 man.”
+ 41.35 Den di truck back
+ 42.51 door drop open.
+ 44.37 Officer look inside.
+ 46.51 “Andre…
+ 47.65 a who own dis
+ 48.69 *BOMBOCLAAT *DOOR?”
+ 51.01 Far, far weh,
+ 52.67 Thomas a shiver.
+ 54.31 But di real *THEFT?
+ 56.41 A did *JAMAL *MURRAY!
+ 59.05 Since him lef
+ 59.89 Aston yard,
+ 61.01 di man average
+ 61.91 *TWENTY-NINE
+ 62.67 points an *EIGHT
+ 63.79 assists.
+ 65.37 *FNNNNNN!

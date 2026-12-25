@@ -11,7 +11,10 @@ Police search Andre pocket. NUTTEN. Dem search him shoes. NUTTEN.
 Dem seh, "Sorry, sah. Yuh is a honest man."
 Den di truck back door drop open.
 Officer look inside. "Andre... a who own dis BOMBOCLAAT DOOR?"
-Far, far weh, Thomas a shiver.'''
+Far, far weh, Thomas a shiver.
+But di real THEFT? A did JAMAL MURRAY!
+Since him lef Aston yard, di man average TWENTY-NINE points an EIGHT assists.
+FNNNNNN!'''
 S['3-4-d58']='''Inna dis yah town, James fall in LOVE.
 Him see Cade Cunningham an drop pon one knee.
 "Cade, mi wi gi up EVERYTING fi yuh." An him do it!

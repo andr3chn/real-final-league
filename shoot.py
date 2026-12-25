@@ -25,7 +25,7 @@ with sync_playwright() as p:
     try:g.wait_for_function('window.READY',timeout=25000)
     except Exception:print('scene did not load');sys.exit(1)
     if mode=='dump':
-        d=g.evaluate('()=>({sfx:SFX,mus:MUS,dur:TIME.end+TAIL,shots:SH.map(s=>[s[0],s[1]])})');json.dump(d,open(f'v/{ID}/sfx.json','w'));print('length',round(d['dur'],2),'sounds',len(d['sfx']),'shots',len(d['shots']))
+        d=g.evaluate('''()=>{const e=TIME.end+TAIL,c=GR?[['whoosh',e,.6,{}],['boom',e+.29,.9,{}],['ding',e+.31,1,{f:1568}],['boom',e+.74,1,{}],['sting',e+.76,.8,{}]]:[];return({sfx:[...SFX,...c],mus:MUS,dur:e+(GR?CARD:0),shots:SH.map(s=>[s[0],s[1]])})}''');json.dump(d,open(f'v/{ID}/sfx.json','w'));print('length',round(d['dur'],2),'sounds',len(d['sfx']),'shots',len(d['shots']))
     elif mode=='stills':
         from PIL import Image,ImageDraw
         os.makedirs(f'/tmp/film/{ID}',exist_ok=True);T=[float(x) for x in sys.argv[3].split(',')];big=len(T)<=2;n=1 if len(T)==1 else 2 if big else 5

@@ -98,6 +98,11 @@ const hush=(a,b)=>MUS.hush.push([a,b]),silence=(a,b)=>MUS.stop.push([a,b]),music
 const SH=[];let NOW=0,TAIL=1.6;const post=[];const shot=(a,b,fn)=>{if(!(b>a))throw Error(`shot ends before it starts ${a} ${b}`);SH.push([a,b,fn])};
 const ui=f=>post.push(f); // draw 2D (bubble, pow, words...) after the 3D
 function resetHouses(){for(const n in HOME){const h=HOME[n];h.pivot.rotation.y=0;h.door.parent!==h.pivot&&h.pivot.add(h.door);h.door.visible=true;h.door.position.set(0,0,0);h.door.rotation.set(0,0,0);h.scale.set(1,1,1);h.lamp.visible=false}}
-function frame(t){NOW=t;dropN=0;g2.clearRect(0,0,W,H);post.length=0;ACT.forEach(o=>o.visible=false);bits.forEach(b=>b.visible=false);resetHouses();S.visible=true;clouds.forEach((c,i)=>c.position.x=-50+i*10+t*.35);
+/* ---------- the grade at the end: the last picture freezes and dims, then each side's letter slams down ---------- */
+const CARD=3.6,GR=GRADES.g[TIME.id],SE=()=>TIME.end+TAIL;
+function gradeCard(t){const a=t-SE();g2.fillStyle=`rgba(12,14,24,${.8*seg(a,0,.2)})`;g2.fillRect(0,0,W,H);const even=GR[0][1]=='C';
+ GR.forEach(([n,l,p],i)=>{const d=.15+i*.45,y=i?800:330;if(a<d)return;const j=shake(a,d+.14,14,.35),st=mix(2.6,1,out(seg(a,d,d+.16)));words(n,W/2+j,y,84,back(seg(a,d,d+.18)));words('*'+l,W/2+j,y+218,240,st,'AB'.includes(l)?'#7be07b':l=='C'?'#ffcf1f':'#ff5a4a');words((p>0?'+':p<0?'\u2212':'')+Math.abs(p)+' points so far',W/2-j,y+300,50,back(seg(a,d,d+.18)))});
+ if(even&&a>1.05)words('Too close to call',W/2,190,54,back(seg(a,1.05,1.23)));if(a>1.3)words('as of '+GRADES.date,W/2,1200,34,1)}
+function frame(t0){const card=GR&&t0>=SE(),t=card?SE()-.01:t0;NOW=t;dropN=0;g2.clearRect(0,0,W,H);post.length=0;ACT.forEach(o=>o.visible=false);bits.forEach(b=>b.visible=false);resetHouses();S.visible=true;clouds.forEach((c,i)=>c.position.x=-50+i*10+t*.35);
  let s=SH[0];for(const q of SH)if(t>=q[0])s=q;const r=s[2](t,cl((t-s[0])/(s[1]-s[0])),t-s[0])||{};
- light(r.mood||'day');const x=r.sx??C.position.x;sun.position.set(x-9,20,16);sun.target.position.set(x,0,3);R.render(S,C);post.forEach(f=>f());captions(t,TIME.cues)}
+ light(r.mood||'day');const x=r.sx??C.position.x;sun.position.set(x-9,20,16);sun.target.position.set(x,0,3);R.render(S,C);post.forEach(f=>f());captions(t,TIME.cues);if(card)gradeCard(t0)}

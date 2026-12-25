@@ -15,7 +15,7 @@ def chunks(ws):
         if len(b)==1 and len(b[0][0])<8 and sum(len(x[0])+1 for x in a+b)<22 and not re.search(r'[.!?]["”]?$',a[-1][0]):out[i-1]=a+b;out.pop(i)
         else:i+=1
     return out
-for ID in S:
+for ID in (sys.argv[1:] or S):
     A=AL[ID]['w'];k=0;lines=[]
     for ln in S[ID].split('\n'):
         ws=[]
