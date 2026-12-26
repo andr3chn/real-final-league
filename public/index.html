@@ -47,14 +47,14 @@ h2{font-size:20px;font-weight:800;margin:34px 0 6px;line-height:1.2}
 .g{color:var(--grey)}
 /* scores */
 .mine{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:8px;border-radius:8px;overflow:hidden;background:var(--tile)}
-.mine>span{padding:12px 14px 13px;display:grid;gap:2px}
-.mine>span:first-child{background:var(--ink);color:#fff}
-.mine>span:last-child{text-align:right}
+.mine>button{align-content:start;text-align:left;padding:12px 14px 13px;display:grid;gap:2px}
+.mine>button:first-child{background:var(--ink);color:#fff}
+.mine>button:last-child{text-align:right}
 .mine b{font-size:17px;font-weight:800}.mine .x{font-size:68px}
 .mine small{font-size:14px;opacity:.85}
-.game{display:grid;grid-template-columns:1fr 54px 22px 54px 1fr;align-items:center;width:100%;min-height:52px;border-bottom:1px solid var(--line);font-size:18px}
-.game small{display:block;font-size:14px;font-weight:400;color:var(--grey);line-height:1.1}.mine .wp{font-weight:800;opacity:1}.game .x{font-size:30px}.game>:nth-child(4),.game>:nth-child(5){text-align:right}
-.game .w{font-weight:800}.game .l{color:var(--grey)}.game .x.l{font-weight:700}
+.game{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-bottom:1px solid var(--line);font-size:18px}
+.game small{display:block;font-size:14px;font-weight:400;color:var(--grey);line-height:1.1}.mine .wp{font-weight:800;opacity:1}.game .x{font-size:30px}.game>button{display:grid;grid-template-columns:1fr 54px;align-items:center;min-height:52px;text-align:left}.game>button:last-child{grid-template-columns:54px 1fr}.game>button:last-child>*{text-align:right}
+.game .w{font-weight:800}.game .l{color:var(--grey)}.game .l .x{font-weight:700}
 .risk{display:grid;grid-template-columns:78px 1fr auto;align-items:center;width:100%;min-height:50px;border-bottom:1px solid var(--line);font-size:18px}
 .risk b{font-weight:800}
 .sq{display:inline-flex;gap:4px;align-items:center}
