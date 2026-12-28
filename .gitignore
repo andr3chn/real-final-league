@@ -1,4 +1,8 @@
 node_modules
+__pycache__
+*.wav
+sfx.json
+v/*/*.mp4
 .env*
 .vercel
 test/real.json
