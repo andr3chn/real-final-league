@@ -140,7 +140,34 @@ Tyler Herro inna him bed. Tyler Herro inna him SLIPPERS.
 Den him phone buzz. A James. Franz smile. "Him MISS mi."
 Him open it. ONE STAR.
 "Guest leave a FUCKING TREE."'''
-NAMES='James Andre Aston Cade Evan Jokic Darin Jake Thomas Aiden Ishaan Kyrie Ingram Kuminga Lebron Towns Clingan Sengun Franz Wagner Ja Lavine Jamal Murray Castle Quickley Scottie'.split()
+S['3-8-d63']='''Inna dis yah town, James waan one TEAM PHOTO.
+Clingan comb him hair, ready. James seh, "Nah, Clingan. Yuh go stand a ASTON yard."
+Clingan seh, "AGAIN? A di second BOMBOCLAAT TIME!"
+Trey Murphy an Barrett run een. New man! Big SMILE!
+Photographer seh, "Everybody seh CHEESE!" FLASH!
+Him look pon di picture. "Boss... a weh MURPHY?"
+Murphy gone a Andre. James seh, "Tek it AGAIN."
+FLASH! "Boss... a weh BARRETT?"
+Barrett gone a Darin. Him still a seh CHEESE.
+Now a jus James one inna di big FUCKING frame.
+James seh, "PERFECT. Hang it pon di wall."
+Den him look good. Behind him, through di window, one big man a WAVE.
+CLINGAN! Over a Aston yard, hair still comb.
+Di only RAASCLAAT man who stay fi di PICTURE!'''
+S['3-7-d64']='''Inna dis yah town, James put on one big pot a SOUP.
+Devin Booker a come! So McDaniels AN Cam Spencer pack up an gone a Ishaan yard.
+Booker siddung wid him spoon. "How long, James?"
+"EIGHT HOURS, mi bredda. Good soup tek TIME."
+Three hour. Booker a smell it. Six hour. Him belly a bawl like GOAT!
+SEVEN hour. James phone ring. A EVAN.
+James look pon Booker. James look pon di pot. "Booker... yuh can eat inna di CAR?"
+Booker GONE! Spoon inna him hand! Not one RAASCLAAT DROP him get!
+Eight hour. Ding! James seh, "Soup READY!" an lif di cover.
+EMPTY. Jus one trail a soup, cross di road, straight to ISHAAN gate.
+Ishaan, McDaniels an Spencer siddung deh, belly FULL.
+James seh, "Unnu nyam mi FUCKING SOUP?"
+Spencer lick him spoon. "Yes, boss. It did need BOMBOCLAAT SALT."'''
+NAMES='James Andre Aston Cade Evan Jokic Darin Jake Thomas Aiden Ishaan Kyrie Ingram Kuminga Lebron Towns Clingan Sengun Franz Wagner Ja Lavine Jamal Murray Castle Quickley Scottie Murphy Barrett Booker Spencer'.split()
 import re
 def voice(t):
     def f(m):
