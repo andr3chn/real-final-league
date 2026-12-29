@@ -158,13 +158,13 @@ S['3-7-d64']='''Inna dis yah town, James put on one big pot a SOUP.
 Devin Booker a come! So McDaniels AN Cam Spencer pack up an gone a Ishaan yard.
 Booker siddung wid him spoon. "How long, James?"
 "EIGHT HOURS, mi bredda. Good soup tek TIME."
-Three hour. Booker a smell it. Six hour. Him belly a bawl like GOAT!
+Six hour. Him belly a bawl like GOAT!
 SEVEN hour. James phone ring. A EVAN.
-James look pon Booker. James look pon di pot. "Booker... yuh can eat inna di CAR?"
+James look pon Booker. "Booker... yuh can eat inna di CAR?"
 Booker GONE! Spoon inna him hand! Not one RAASCLAAT DROP him get!
 Eight hour. Ding! James seh, "Soup READY!" an lif di cover.
 EMPTY. Jus one trail a soup, cross di road, straight to ISHAAN gate.
-Ishaan, McDaniels an Spencer siddung deh, belly FULL.
+Ishaan, McDaniels an Spencer belly FULL.
 James seh, "Unnu nyam mi FUCKING SOUP?"
 Spencer lick him spoon. "Yes, boss. It did need BOMBOCLAAT SALT."'''
 NAMES='James Andre Aston Cade Evan Jokic Darin Jake Thomas Aiden Ishaan Kyrie Ingram Kuminga Lebron Towns Clingan Sengun Franz Wagner Ja Lavine Jamal Murray Castle Quickley Scottie Murphy Barrett Booker Spencer'.split()
