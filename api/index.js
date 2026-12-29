@@ -23,7 +23,7 @@ export default async function handler(req, res, injected) {
       if (stayed && Date.now() - t0 < 270e3) { await new Promise(r => setTimeout(r, 15e3)); next = await beat(); }
       return send(200, { ok: 1, next, timer: (await a.kv('timer'))?.at || null });
     }
-    if (what === 'films') return req.headers['x-films'] === FILMS_KEY ? send(200, { trades: await a.filmList(), names: NAMES }) : send(401, { error: 'key' });
+    if (what === 'films') return req.headers['x-films'] === FILMS_KEY ? send(200, { trades: await a.filmList(), owed: await a.owedList(), names: NAMES }) : send(401, { error: 'key' });
     const body = async () => { let b = req.body; if (b === undefined) { b = ''; for await (const c of req) { b += c; if (b.length > 2e4) throw Object.assign(new Error('Too long'), { code: 413 }); } } return typeof b === 'string' ? (b ? JSON.parse(b) : {}) : b || {}; };
     if (what === 'enter' && req.method === 'POST' && /application\/json/.test(req.headers['content-type'] || '')) {
       const m = await a.enter((await body()).code, req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '');
